@@ -33,6 +33,11 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'raziya-sultana Academy API' }));
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Raziya Sultana Academy API is running' });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/sections', protect, sectionRoutes);
 app.use('/api/students', protect, studentRoutes);
