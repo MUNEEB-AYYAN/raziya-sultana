@@ -23,10 +23,10 @@ const allowedOrigins = [
 ];
 
 app.use(cors({
-    allowedOrigins: process.env.CLIENT_ORIGIN
-        ? process.env.CLIENT_ORIGIN.split(',').map(o => o.trim())
-        : ['http://localhost:5173','https://raziya-sultana.vercel.app'],
-    credentials: true
+   origin: allowedOrigins,
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
