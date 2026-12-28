@@ -16,8 +16,14 @@ import { notFound, errorHandler } from './middleware/errors.js';
 
 const app = express();
 app.use(helmet());
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://raziya-sultana.vercel.app"
+];
+
 app.use(cors({
-    origin: process.env.CLIENT_ORIGIN
+    allowedOrigins: process.env.CLIENT_ORIGIN
         ? process.env.CLIENT_ORIGIN.split(',').map(o => o.trim())
         : ['http://localhost:5173'],
     credentials: true
